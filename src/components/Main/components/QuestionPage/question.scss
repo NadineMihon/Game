@@ -1,0 +1,51 @@
+@use '../../../../styles/variables' as *;
+
+%message-shared {
+    position: absolute;
+    max-width: 200px;
+    width: 100%;
+    bottom: 35px;
+    right: 35px;
+    font-size: $secondarySize;
+    border: 4px solid $mainColor;
+    padding: 20px 40px;
+    background-color: $additionalColor;
+    border-radius: 8px;
+    color: $mainColor;
+}
+
+.question-page-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+    .question-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 50px;
+        padding: 0 0 50px;
+
+        .question {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .modal-window.success {
+            @extend %message-shared;
+            border-color: $successColor;
+        }
+
+        .modal-window.error {
+            @extend %message-shared;
+            border-color: $errorColor;
+        }
+
+        .modal-window.warning {
+            @extend %message-shared;
+            border-color: $warningColor;
+        }
+    }
+}
